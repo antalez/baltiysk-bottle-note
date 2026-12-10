@@ -208,12 +208,12 @@ const plRu=(n,one,few,many)=>{const a=Math.abs(n)%100,b=a%10; return a>10&&a<20?
 const num=x=>LANG==="ru"?String(x).replace(".",","):String(x);
 const A_=(u,txt)=>`<a href="${u}" target="_blank" rel="noopener">${txt}</a>`;
 const U={repo:"https://github.com/antalez/baltiysk-bottle-note",schmeh:"https://scienceblogs.de/klausis-krypto-kolumne/2017/10/17/the-top-50-unsolved-encrypted-messages-19-the-kalinigrad-bottle-post/",
-  strana:"https://web.archive.org/web/20150907061615/http://strana39.ru/news/o-chem-govoryat/85709/v-baltiyske-obnaruzhili-cheburashku-s-poslaniem-.html",song:"https://lieder-aus-der-ddr.de/einheitslied/",ru:"https://github.com/antalez/baltiysk-bottle-note/blob/main/README.ru.md",post:"https://klausschmeh.net/kaliningrad-cryptogram-another-top-50-crypto-mystery-solved/"};
+  strana:"https://web.archive.org/web/20150907061615/http://strana39.ru/news/o-chem-govoryat/85709/v-baltiyske-obnaruzhili-cheburashku-s-poslaniem-.html",song:"https://lieder-aus-der-ddr.de/einheitslied/",ru:"https://github.com/antalez/baltiysk-bottle-note/blob/main/README.ru.md",post:"https://klausschmeh.net/kaliningrad-cryptogram-another-top-50-crypto-mystery-solved/",key:"https://github.com/CraigVG/baltiysk-bottle-post-key"};
 const I={
 en:{
   h1:"Baltiysk Bottle Note",
-  links:()=>A_(U.repo,"GitHub repository")+A_(U.post,"Confirmed on Schmeh's blog")+A_(U.schmeh,"Schmeh's Top 50, No. 19")+A_(U.strana,"The 2015 report (Strana Kaliningrad)")+A_(U.song,"The song"),
-  sub:`The note found in a bottle in Baltiysk in 2015 is the GDR song <b>"Einheitslied"</b> (<i>Freundschaftskantate der Jugend</i>; words Herbert Keller, music André Asriel), cut into six consecutive pieces. Each piece was written into a 13 × 13 square with its letters jumbled. Here every square is matched against its piece of the song: the letters the text uses are crossed out, and what remains is shown.`,
+  links:()=>A_(U.repo,"GitHub repository")+A_(U.post,"Confirmed on Schmeh's blog")+A_(U.schmeh,"Schmeh's Top 50, No. 19")+A_(U.strana,"The 2015 report (Strana Kaliningrad)")+A_(U.song,"The song")+A_(U.key,"The transposition key (Craig Vander Galien, 2026)"),
+  sub:`The note found in a bottle in Baltiysk in 2015 is the GDR song <b>"Einheitslied"</b> (<i>Freundschaftskantate der Jugend</i>; words Herbert Keller, music André Asriel), cut into six consecutive pieces. Each piece was written into a 13 × 13 square in an order set by one shared counting key (found by Craig Vander Galien in December 2026). Here every square is matched against its piece of the song: the letters the text uses are crossed out, and what remains is shown.`,
   aiNote:"",
   tabSolution:"Solution",tabStory:"How it was found",tabNote:"The note",tabProof:"Proof",
   lgUsed:"crossed out: used by the text",lgLeft:"left over (which of several identical letters is the spare one is arbitrary)",lgDot:"dotted group (also text letters)",lgCentre:"centre",
@@ -264,15 +264,17 @@ en:{
     <p class="then">A song of the youth or Pioneer kind, in German.</p>`,
   th4:["letter","note","German","more ← → fewer than German"],
   n4:n=>`All ${n} letters of the note against 4,000 random stretches of German news of the same length; letters at least 1.5 standard deviations off shown.`,
-  k5:"method",t5:"The letters look placed by hand, hopping",
+  k5:"method",t5:"The letters looked placed by hand (a key was found later)",
   s5:hop=>`<p>Neighbouring letters in the copy are unrelated, so no simple reading order shows. Before the text was known, only a weak trace showed: letters 2–3 cells apart, along the row or into the next row, were slightly linked.</p>
     <p>With the song known it can be checked directly. The map shows where the next letter of the song sits relative to the previous one, compared with the same square shuffled: <b>to the right along the same row (2–4 cells), or down into the next row</b>; no consistent pattern in the row above. That fits a writer working right and down, though it is a pattern in letter pairs, not a recovered path. Per square z ${hop.per_square.map(z=>(z>0?"+":"")+z).join(", ")}; combined <b>+${hop.combined}</b>.</p>
-    <p class="then">The squares look filled by hand, by hopping, with no fixed rule we could find. So the way in was to recognise the text.</p>`,
+    <p class="then">The squares looked filled by hand, by hopping, with no fixed rule we could find. So the way in was to recognise the text.</p>
+    <p><b>Update, December 2026:</b> there is a rule. Craig Vander Galien found one key for all six squares, working from our transcription: list the cells in snake order, take the first empty cell, then count forward through the empty cells by 2, 3, 4, … 12, 1, 2, … to the end of the grid, and start again on the next pass. One counting slip on pass 11 repeats in every square, so one key sheet was reused. It explains this map: in his key 77 of 168 steps go to the next row and only 1 to the row above. <a href="${U.key}">His write-up, table and script</a>.</p>`,
   rowLab:{"-1":"row above","0":"same row","1":"next row","2":"two rows down"},me:"last",
   n5:"Columns: cells to the left (−) or right (+) of the previous letter. Numbers are z-scores over the six squares (green = more often than chance). Repeated letters blur the picture, so the exact path cannot be recovered.",
   k6:"what failed",t6:"No key, rule or decoder we tried could read it",
   s6:`<p>Before giving up on decryption, every keyed or rule-based way of filling a square we could think of was tried. Each solver was first shown to recover German text planted the same way, then run on the note against shuffled copies of it. All came out at chance level.</p>
-    <p>Decoders following the hop habit did pick up the structure (real squares beat shuffled ones), but could not read text: each square allows about 10<sup>66</sup> hand-chosen paths.</p>`,
+    <p>Decoders following the hop habit did pick up the structure (real squares beat shuffled ones), but could not read text: each square allows about 10<sup>66</sup> hand-chosen paths.</p>
+    <p><b>Update, December 2026:</b> a key exists after all (see the method step). Our counting-out search allowed only keys of up to 5 steps of 1 to 6; the real key has 12 steps and restarts on every pass, so it was just outside what we tried.</p>`,
   th6:["method","scale","note"],
   rows6:[["Turning grilles 13 × 13 (quarter and half turn; one card or one per square; centre written on every turn)","all cards and orders","chance"],
     ["Every fixed-step fill (magic squares, diagonals, knight steps, skews)","4.4 million procedures","chance"],
@@ -303,8 +305,8 @@ en:{
 },
 ru:{
   h1:"Записка из бутылки в Балтийске",
-  links:()=>A_(U.repo,"Репозиторий на GitHub")+A_(U.ru,"Описание на русском")+A_(U.post,"Подтверждение в блоге Шмеха")+A_(U.schmeh,"Top 50 Шмеха, № 19")+A_(U.strana,"Публикация 2015 года («Страна Калининград»)")+A_(U.song,"Песня"),
-  sub:`Записка, найденная в бутылке в Балтийске в 2015 году, это песня ГДР <b>«Einheitslied»</b> («Песня единства» из <i>Freundschaftskantate der Jugend</i>; слова Херберта Келлера, музыка Андре Асриэля), разрезанная на шесть кусков подряд. Каждый кусок вписан в квадрат 13 × 13 с перемешанными буквами. Здесь каждый квадрат сравнивается со своим куском песни: буквы, которые использует текст, вычеркнуты, а остаток показан.`,
+  links:()=>A_(U.repo,"Репозиторий на GitHub")+A_(U.ru,"Описание на русском")+A_(U.post,"Подтверждение в блоге Шмеха")+A_(U.schmeh,"Top 50 Шмеха, № 19")+A_(U.strana,"Публикация 2015 года («Страна Калининград»)")+A_(U.song,"Песня")+A_(U.key,"Ключ перестановки (Крейг Вандер Галиен, 2026)"),
+  sub:`Записка, найденная в бутылке в Балтийске в 2015 году, это песня ГДР <b>«Einheitslied»</b> («Песня единства» из <i>Freundschaftskantate der Jugend</i>; слова Херберта Келлера, музыка Андре Асриэля), разрезанная на шесть кусков подряд. Каждый кусок вписан в квадрат 13 × 13 в порядке, заданном одним общим счётным ключом (его нашёл Крейг Вандер Галиен в декабре 2026). Здесь каждый квадрат сравнивается со своим куском песни: буквы, которые использует текст, вычеркнуты, а остаток показан.`,
   aiNote:"Перевод страницы выполнен с помощью ИИ (Claude). При расхождениях верна английская версия.",
   tabSolution:"Решение",tabStory:"Как нашли",tabNote:"Записка",tabProof:"Доказательство",
   lgUsed:"вычеркнуто: использовано текстом",lgLeft:"лишнее (какая из одинаковых букв считается лишней, не важно)",lgDot:"группа с точками (тоже буквы текста)",lgCentre:"центр",
@@ -355,15 +357,17 @@ ru:{
     <p class="then">Песня пионерского или молодёжного типа, на немецком.</p>`,
   th4:["буква","записка","немецкий","больше ← → меньше, чем в немецком"],
   n4:n=>`Все ${n} букв записки против 4 000 случайных отрезков немецких новостей той же длины; показаны буквы, отклоняющиеся не меньше чем на 1,5 стандартного отклонения.`,
-  k5:"метод",t5:"Буквы похоже расставлены вручную, скачками",
+  k5:"метод",t5:"Буквы казались расставленными вручную (ключ нашли позже)",
   s5:hop=>`<p>Соседние буквы в копии между собой не связаны, так что простого порядка чтения не видно. До того как текст стал известен, был заметен лишь слабый след: буквы на расстоянии 2–3 клеток, в той же строке или в следующей, слегка связаны.</p>
     <p>Когда песня известна, это можно проверить напрямую. Карта показывает, где стоит следующая буква песни относительно предыдущей, по сравнению с тем же квадратом, перемешанным случайно: <b>правее в той же строке (на 2–4 клетки) или в следующей строке</b>; в строке выше устойчивой закономерности нет. Это похоже на автора, который двигался вправо и вниз, хотя это закономерность в парах букв, а не восстановленный путь. По квадратам z ${hop.per_square.map(z=>(z>0?"+":"")+num(z)).join("; ")}; в сумме <b>+${num(hop.combined)}</b>.</p>
-    <p class="then">Квадраты похоже заполнены вручную, скачками, без постоянного правила, которое удалось бы найти. Поэтому путь к разгадке был в том, чтобы узнать текст.</p>`,
+    <p class="then">Квадраты казались заполненными вручную, скачками, без постоянного правила, которое удалось бы найти. Поэтому путь к разгадке был в том, чтобы узнать текст.</p>
+    <p><b>Дополнение, декабрь 2026:</b> правило есть. Крейг Вандер Галиен нашёл по нашей транскрипции один ключ для всех шести квадратов: клетки перечисляются змейкой, берётся первая пустая клетка, затем счёт идёт вперёд по пустым клеткам шагами 2, 3, 4, … 12, 1, 2, … до конца сетки, и следующий проход начинается заново. Одна ошибка счёта на 11-м проходе повторяется во всех квадратах, значит, использовался один лист с ключом. Это объясняет карту: в его ключе 77 из 168 шагов ведут в следующую строку и только 1 в строку выше. <a href="${U.key}">Его описание, таблица и скрипт</a>.</p>`,
   rowLab:{"-1":"строка выше","0":"та же строка","1":"следующая строка","2":"через строку"},me:"пред.",
   n5:"Столбцы: клетки левее (−) или правее (+) предыдущей буквы. Числа это z-оценки по шести квадратам (зелёный = чаще случайного). Повторяющиеся буквы размывают картину, поэтому точный путь восстановить нельзя.",
   k6:"что не сработало",t6:"Ни один проверенный ключ, правило или декодер не прочёл записку",
   s6:`<p>Прежде чем отказаться от расшифровки, перепробовали все способы заполнения квадрата по ключу или правилу, какие удалось придумать. Каждый решатель сначала проверяли на подложенном немецком тексте, затем запускали на записке в сравнении с её перемешанными копиями. Всё на уровне случайности.</p>
-    <p>Декодеры, следующие привычке скачков, улавливали структуру (настоящие квадраты лучше перемешанных), но прочесть текст не могли: в каждом квадрате около 10<sup>66</sup> возможных путей, выбранных рукой.</p>`,
+    <p>Декодеры, следующие привычке скачков, улавливали структуру (настоящие квадраты лучше перемешанных), но прочесть текст не могли: в каждом квадрате около 10<sup>66</sup> возможных путей, выбранных рукой.</p>
+    <p><b>Дополнение, декабрь 2026:</b> ключ всё-таки существует (см. шаг «метод»). Наш перебор счётных ключей допускал не больше 5 шагов от 1 до 6; настоящий ключ состоит из 12 шагов и начинается заново на каждом проходе, поэтому он оказался сразу за границей перебора.</p>`,
   th6:["метод","масштаб","записка"],
   rows6:[["Поворотные решётки 13 × 13 (поворот на четверть и на половину; одна карта или своя для каждого квадрата; запись в центр при каждом повороте)","все карты и порядки","случайно"],
     ["Все заполнения с постоянным шагом (магические квадраты, диагонали, ходы коня, сдвиги)","4,4 млн процедур","случайно"],
