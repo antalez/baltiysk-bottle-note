@@ -40,7 +40,7 @@ In 2015 workers digging a gas trench by Lenin Street 64–66 in Baltiysk (Kalini
 ```mermaid
 flowchart LR
   N["The note: 6 sections,<br/>random-looking letters"] --> Q["13 × 13 squares:<br/>word breaks fall on row ends"]
-  Q --> K["No tested key or rule works:<br/>most likely placed by hand"]
+  Q --> K["No key found at the time<br/>(one was found later, Dec 2026)"]
   K --> R["So try to recognise<br/>the text instead"]
   N --> F["S2–S5 share about 60 letters,<br/>S1 does not: a refrain"]
   N --> V["A 'wir werden … wenn …' voice;<br/>Freundschaft, Frieden, (H)eimat"]
@@ -97,7 +97,7 @@ Nobody guessed "a GDR song". The note itself showed what kind of text it was. Th
 
 <p align="center"><img src="docs/img/rows.png" width="560" alt="The six squares with word breaks at row ends highlighted"></p>
 
-**2. No key found.** Hundreds of grilles, routes and keyed transpositions, each first shown to recover planted German text, read nothing, and neighbouring letters are unrelated. That does not prove no key exists, but the simplest explanation is letters placed by hand. So instead of decrypting, we tried to **recognise** the text ([`docs/method.md`](docs/method.md)).
+**2. No key found.** Hundreds of grilles, routes and keyed transpositions, each first shown to recover planted German text, read nothing, and neighbouring letters are unrelated. That does not prove no key exists, but the simplest explanation seemed to be letters placed by hand. So instead of decrypting, we tried to **recognise** the text ([`docs/method.md`](docs/method.md)). *Update, December 2026: a key does exist. Craig Vander Galien found it from our transcription v3.4 (see [How the note was made](#how-the-note-was-made)). Our counting-fill search had allowed only keys of up to 5 steps of 1 to 6, and his key lies just outside that.*
 
 **3. A refrain.** Squares 2–5 are more alike in their letters than chance allows (p 0.004 against random splits, 0.03 against real German), sharing about 60 letters each, while square 1 stands apart. An opening followed by a repeated part is the shape of a song with a refrain.
 
@@ -112,7 +112,7 @@ We got things wrong on the way (spelling-habit theories, a Russian "private alph
 ## How the note was made
 
 - **Pieces.** The song's letters (no spaces or punctuation; the writer kept *ö* and *ü*) cut into consecutive pieces of about 169 = 13 × 13. S1 probably begins with the title *Einheitslied* (see [the proof](#the-proof)).
-- **Filling.** Each piece written into its square with the letters jumbled. Consecutive song letters turn up 2–4 cells to the right in the same row, or in the next row down, more often than chance, with no consistent pattern in the row above. This holds in every square and is clear in combination. It fits a writer working right and down through the square, but it is a pattern in letter pairs, not a recovered writing path: the song repeats letters too much for the exact order to be reconstructed.
+- **Filling (key found by Craig Vander Galien, December 2026).** One 13 × 13 order serves all six squares. List the cells in snake order (row 1 left to right, row 2 right to left, and so on). On each pass, take the first empty cell, then count forward through the empty cells by 2, 3, 4, … 12, 1, 2, … to the end of the grid; the next pass starts again at the first empty cell. The song's letters go into the cells in the order visited. One counting slip on pass 11 (an advance of 5 instead of 4) appears in every square, so one key sheet was reused. On transcription v3.4 this order places 938 of 978 letters against his reconstruction of the writer's wording, and square 1 alone 161 of 166 against the printed lyrics. Write-up, table and script: [CraigVG/baltiysk-bottle-post-key](https://github.com/CraigVG/baltiysk-bottle-post-key) ([DOI](https://doi.org/10.5281/zenodo.24912058)); we re-ran his script on 10 Dec 2026 and got the same numbers. Our earlier observation (consecutive song letters sit a few cells along the row or in the next row down, almost never in the row above) fits this order: in his key table 77 of 168 steps go to the next row and only 1 to the row above.
 
 <p align="center"><img src="docs/img/hops.png" alt="Where the next letter of the song sits relative to the previous one: right along the row or down into the next row"></p>
 
@@ -172,7 +172,7 @@ open ../dashboard/index.html                                # or double-click it
 
 ## Credits
 
-Solved by Anton Zaytsev (October 2026), with AI assistance (Claude, Anthropic).
+Solved by Anton Zaytsev (October 2026), with AI assistance (Claude, Anthropic). The transposition key was found by Craig Vander Galien (December 2026), from transcription v3.4: [CraigVG/baltiysk-bottle-post-key](https://github.com/CraigVG/baltiysk-bottle-post-key), [DOI](https://doi.org/10.5281/zenodo.24912058).
 Thanks to the 2015 transcriber on d3.ru and to Thomas Ernst (2017) for earlier transcriptions; to Klaus Schmeh for keeping the case alive; to *Strana Kaliningrad* for the original report; and to *lieder-aus-der-ddr.de* for preserving the song.
 
 The song lyrics are © their rights holders and are not included in this repository. Code: [MIT licence](LICENSE). Text and tables: CC BY 4.0.
