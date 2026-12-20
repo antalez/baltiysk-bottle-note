@@ -17,6 +17,8 @@ Every keyed or rule-based reordering was tested on planted German text first, th
 
 **Conclusion:** failed searches cannot prove that no key exists, but the simplest explanation was that the letters were placed by hand, freely. So we stopped decrypting and tried to **recognise the text**. With a refrain and a "we" voice, the best candidate was a song.
 
+*Update, December 2026: a key does exist. Craig Vander Galien found one shared counting order for all six squares from our transcription v3.4 ([write-up](https://github.com/CraigVG/baltiysk-bottle-post-key), [DOI](https://doi.org/10.5281/zenodo.24912058)). Our step-key search allowed only keys of up to 5 steps of 1 to 6, and after the song was identified we only checked for a constant jump between consecutive letters. His key has 12 growing steps (2, 3, … 12, 1) that restart on every pass, outside both checks.*
+
 ## 4. The search that worked
 Jumbling inside a square changes the order of the letters, not their counts. For each square, every stretch of a candidate text with the same number of letters was compared by letter counts. The test was calibrated on planted sources first.
 
@@ -35,9 +37,10 @@ What was searched, and what was missed for too long:
   - the odd letter mix is the song's own;
   - *eimat* is most likely the end of *Heimat*, a few words after the last square's text (the exact join is not pinned down).
 - The apostrophes match word endings: in S1, S3 and S4 a square's marked letters fit its own piece of the song better than any other stretch of the song (in S4 exactly), so we read them as word-end marks.
-- With the text known, the hop habit is visible directly (`src/structure.py`): consecutive song letters turn up 2–4 cells to the right in the same row, or in the next row down, more often than chance, with no consistent pattern in the row above. This holds in all six squares and is clear in combination (z ≈ +4.5), though weak in each square on its own. It fits a writer working right and down, but it is a pattern in letter pairs, not a recovered writing path: the song repeats letters too much for the exact order to be reconstructed.
+- With the text known, the hop habit is visible directly (`src/structure.py`): consecutive song letters turn up 2–4 cells to the right in the same row, or in the next row down, more often than chance, with no consistent pattern in the row above. This holds in all six squares and is clear in combination (z ≈ +4.5), though weak in each square on its own. It fits a writer working right and down, but it is a pattern in letter pairs, not a recovered writing path: the song repeats letters too much for the exact order to be reconstructed. *(Update, December 2026: the exact order has since been recovered, see the README, "How the note was made". In that key 77 of 168 steps go to the next row and only 1 to the row above, which is this pattern.)*
 
 ## 6. Lessons
 - When validated key searches keep failing and the structure suggests placement by hand, try identifying the text: letter counts survive any jumbling.
+- Once the text is known, test whole families of filling rules against it, and test whether all blocks share one order, before concluding the placement was free. We stopped after two narrow checks; a family search on one square finds the key (Vander Galien, December 2026).
 - Read the structure for the kind of text. A repeated part across sections means a refrain; the voice and vocabulary give the genre. Search that genre early, with complete collections rather than shortlists.
 - Distrust explanations fitted to the data: the "spelling habits" invented to explain the odd letter mix were simply the song's letters.
